@@ -1,0 +1,251 @@
+:root {
+  --bg: #f4f6f9;
+  --panel: #ffffff;
+  --border: #dde2ea;
+  --border-hover: #b8c1cc;
+  --hover: #f9fafb;
+  --text: #1f2933;
+  --muted: #6b7785;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --danger: #c62828;
+  --ok: #1b873f;
+  --gutter-bg: #f7f8fa;
+  --gutter-text: #9aa5b1;
+  --placeholder: #a8b2bd;
+  --selection: rgba(37, 99, 235, 0.25);
+  --c-key: #a626a4;
+  --c-str: #2a7d3f;
+  --c-num: #b35c00;
+  --c-bool: #0b6bcb;
+  --c-punct: #6b7785;
+  --code-font: Consolas, "SFMono-Regular", Menlo, "Liberation Mono", monospace;
+  --line-h: 20px; /* must match LINE_H in app.js */
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --bg: #0f1419;
+  --panel: #1a2029;
+  --border: #2d3642;
+  --border-hover: #46525f;
+  --hover: #222a35;
+  --text: #dbe2ea;
+  --muted: #8b96a3;
+  --accent: #3b82f6;
+  --accent-hover: #2563eb;
+  --danger: #f26b6b;
+  --ok: #4ec27a;
+  --gutter-bg: #161b22;
+  --gutter-text: #5c6773;
+  --placeholder: #5c6773;
+  --selection: rgba(59, 130, 246, 0.35);
+  --c-key: #d68fe0;
+  --c-str: #8fd18a;
+  --c-num: #f0a35e;
+  --c-bool: #6cb6ff;
+  --c-punct: #8b96a3;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+html, body { height: 100%; margin: 0; }
+
+body {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+/* ---------- Header ---------- */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+}
+.topbar h1 { margin: 0; font-size: 18px; font-weight: 600; }
+
+/* ---------- Layout ---------- */
+.layout {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 160px minmax(0, 1fr);
+  gap: 12px;
+  padding: 12px;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.panel-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+  min-height: 44px;
+}
+.panel-head h2 { margin: 0; font-size: 14px; font-weight: 600; white-space: nowrap; }
+.meta { color: var(--muted); font-size: 12px; }
+.head-actions { margin-left: auto; display: flex; gap: 6px; }
+
+/* ---------- Controls ---------- */
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.group { display: flex; flex-direction: column; gap: 6px; }
+.group label { font-size: 12px; color: var(--muted); }
+
+button, select {
+  font: inherit;
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 7px 10px;
+  cursor: pointer;
+}
+button:hover { border-color: var(--border-hover); background: var(--hover); }
+button:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+button.primary:hover { background: var(--accent-hover); }
+button.danger { color: var(--danger); }
+button.small { padding: 4px 10px; font-size: 13px; }
+
+/* ---------- Editor (textarea over highlighted <pre>, lines wrap) ---------- */
+.editor {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  font: 13px/var(--line-h) var(--code-font);
+  tab-size: 4;
+}
+.editor.dragover { outline: 2px dashed var(--accent); outline-offset: -4px; }
+
+.gutter {
+  flex: none;
+  overflow: hidden;
+  background: var(--gutter-bg);
+  border-right: 1px solid var(--border);
+  color: var(--gutter-text);
+  text-align: right;
+  user-select: none;
+}
+.gutter-inner {
+  padding: 10px 8px 10px 10px;
+  white-space: pre;
+}
+.gutter .err { display: inline-block; color: #fff; background: var(--danger); border-radius: 3px; padding: 0 3px; margin-right: -3px; }
+
+.code { position: relative; flex: 1; min-width: 0; overflow: hidden; }
+
+/* pre, textarea and the measuring mirror must wrap identically */
+.code pre, .code textarea, .code .mirror {
+  margin: 0;
+  padding: 10px 12px;
+  font: inherit;
+  line-height: var(--line-h);
+  white-space: break-spaces;
+  word-break: break-all;
+  overflow-wrap: anywhere;
+  tab-size: inherit;
+  letter-spacing: 0;
+  border: 0;
+}
+.code pre {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  color: var(--text);
+}
+.code .mirror {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.code textarea {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  resize: none;
+  outline: none;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: transparent;
+  color: transparent;
+  caret-color: var(--text);
+}
+.code textarea::placeholder { color: var(--placeholder); }
+.code textarea::selection { background: var(--selection); }
+
+/* Plain mode: no highlighting (non-JSON output or very large text). */
+.editor.plain pre { display: none; }
+.editor.plain textarea { color: var(--text); }
+
+/* Syntax colours */
+.hl .k { color: var(--c-key); }
+.hl .s { color: var(--c-str); }
+.hl .n { color: var(--c-num); }
+.hl .b { color: var(--c-bool); font-weight: 600; }
+.hl .p { color: var(--c-punct); }
+
+/* ---------- Status bar ---------- */
+.statusbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 16px;
+  background: var(--panel);
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+}
+.status { min-width: 0; overflow-wrap: anywhere; }
+.status::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: var(--border-hover);
+  vertical-align: 1px;
+}
+.status.ok { color: var(--ok); }
+.status.ok::before { background: var(--ok); }
+.status.error { color: var(--danger); }
+.status.error::before { background: var(--danger); }
+.local-note { color: var(--muted); white-space: nowrap; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  body { height: auto; min-height: 100%; }
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  .panel { height: 45vh; min-height: 260px; }
+  .controls { flex-direction: row; flex-wrap: wrap; gap: 8px; }
+  .group { flex-direction: row; align-items: center; flex-wrap: wrap; }
+  .statusbar { flex-direction: column; align-items: flex-start; gap: 2px; }
+  .local-note { white-space: normal; }
+}

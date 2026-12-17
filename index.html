@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Block all network requests from scripts: user data never leaves the browser. -->
+  <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>JSON Formatter</title>
+  <script>
+    // Apply the saved (or system) theme before first paint to avoid a flash.
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('jf-theme'); } catch (e) {}
+      if (t !== 'dark' && t !== 'light') t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>JSON Formatter</h1>
+    <button type="button" id="btnTheme" class="small" aria-pressed="false">Dark mode</button>
+  </header>
+
+  <main class="layout">
+    <section class="panel" aria-labelledby="inputTitle">
+      <div class="panel-head">
+        <h2 id="inputTitle">JSON Input</h2>
+        <span class="meta" id="inputMeta"></span>
+      </div>
+      <div id="inputEditor"></div>
+    </section>
+
+    <aside class="controls" aria-label="Actions">
+      <div class="group">
+        <button type="button" id="btnPaste">Paste</button>
+        <button type="button" id="btnUpload">Upload</button>
+        <input type="file" id="fileInput" accept=".json,application/json,text/plain" hidden>
+      </div>
+      <div class="group">
+        <button type="button" id="btnValidate">Validate</button>
+        <button type="button" id="btnBeautify" class="primary">Beautify</button>
+        <button type="button" id="btnMinify">Minify</button>
+      </div>
+      <div class="group">
+        <label for="indent">Indentation</label>
+        <select id="indent">
+          <option value="2">2 spaces</option>
+          <option value="4" selected>4 spaces</option>
+          <option value="8">8 spaces</option>
+        </select>
+      </div>
+      <div class="group">
+        <label for="convertTo">Convert to</label>
+        <select id="convertTo">
+          <option value="csv">CSV</option>
+          <option value="xml">XML</option>
+          <option value="yaml">YAML</option>
+        </select>
+        <button type="button" id="btnConvert">Convert</button>
+      </div>
+      <div class="group">
+        <button type="button" id="btnClear" class="danger">Clear</button>
+      </div>
+    </aside>
+
+    <section class="panel" aria-labelledby="outputTitle">
+      <div class="panel-head">
+        <h2 id="outputTitle">JSON Output</h2>
+        <span class="meta" id="outputMeta"></span>
+        <div class="head-actions">
+          <button type="button" id="btnCopy" class="small">Copy</button>
+          <button type="button" id="btnDownload" class="small">Download</button>
+        </div>
+      </div>
+      <div id="outputEditor"></div>
+    </section>
+  </main>
+
+  <footer class="statusbar">
+    <span id="status" class="status" role="status" aria-live="polite">Ready</span>
+    <span class="local-note">Processed locally &middot; no data leaves this page</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
