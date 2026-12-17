@@ -25,7 +25,10 @@ export default async function (page) {
   await click(page, '#btnReset');
   expect(await page.isChecked('#optKeepLicense'), true);
   expect(await page.inputValue('#optIndent'), '2');
-  // Reset re-runs the minifier in the worker; wait for it so its status does not replace Copy's.
+  // Reset re-runs the minifier in the worker; wait for its result (the licence comment is kept
+  // again) so its status does not replace Copy's. (The status alone is not a signal: it already
+  // says "Minified" from the previous run.)
+  await page.waitForFunction(() => document.querySelector('#outputEditor textarea').value.startsWith('/*! (c) me */'));
   await waitStatus(page, /^Minified in /);
   expect(await out(page), '/*! (c) me */.a>b,.c{color:red;width:calc(100% - 2px)}@media (max-width:600px){.a :hover{content:"→ 世界"}}');
 
