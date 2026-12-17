@@ -1,0 +1,21 @@
+/* Hash Generator: layout additions (design tokens only). */
+[data-tool="hash-generator"] #inputEditor { flex: 1 1 auto; min-height: 180px; border: 1px solid var(--border); border-radius: var(--radius-md); }
+[data-tool="hash-generator"] .ws[data-layout="stacked"] #inputEditor { height: 34vh; flex: none; }
+[data-tool="hash-generator"] #inputBody > .hint { margin: 0; }
+[data-tool="hash-generator"] .hash-options { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-5); }
+[data-tool="hash-generator"] .hash-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); }
+[data-tool="hash-generator"] .hash-file-box { display: flex; flex-direction: column; gap: var(--space-3); }
+[data-tool="hash-generator"] .hash-file-box[hidden] { display: none; }
+[data-tool="hash-generator"] .hash-file-box p { margin: 0; overflow-wrap: anywhere; }
+[data-tool="hash-generator"] .hash-file-box .label { color: var(--text-muted); }
+[data-tool="hash-generator"] .hash-file-box .progress[hidden] { display: none; }
+[data-tool="hash-generator"] #resultBody { display: flex; flex-direction: column; gap: var(--space-4); }
+[data-tool="hash-generator"] .hash-table th .badge { margin-left: var(--space-1); font-weight: var(--fw-semibold); }
+[data-tool="hash-generator"] .hash-table .copy-row .mono:empty::before { content: "\2014"; color: var(--text-muted); }
+[data-tool="hash-generator"] .hash-compare { display: flex; flex-direction: column; gap: var(--space-3); padding-top: var(--space-4); border-top: 1px solid var(--border); }
+[data-tool="hash-generator"] .hash-compare h3 { margin: 0; font-size: var(--fs-md); font-weight: var(--fw-semibold); }
+[data-tool="hash-generator"] .hash-cmp { margin: 0; min-height: 1.4em; }
+[data-tool="hash-generator"] .hash-cmp:empty { display: none; }
+/* Narrow panels: let head actions wrap instead of being clipped. */
+[data-tool="hash-generator"] .panel-head { flex-wrap: wrap; }
+[data-tool="hash-generator"] .panel-head .actions { flex-wrap: wrap; justify-content: flex-end; min-width: 0; max-width: 100%; }

@@ -1,0 +1,44 @@
+/* Cron Expression Generator: layout additions (design tokens only). */
+[data-tool="cron-generator"] .cron-bar { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--space-3); }
+[data-tool="cron-generator"] .cron-bar > .field { min-width: 0; }
+[data-tool="cron-generator"] #exprField { flex: 1 1 260px; }
+[data-tool="cron-generator"] #tzField { flex: 1 1 220px; }
+[data-tool="cron-generator"] .cron-bar select, [data-tool="cron-generator"] .cron-bar input { max-width: 100%; }
+[data-tool="cron-generator"] #tzField select { width: 100%; }
+[data-tool="cron-generator"] .cron-buttons { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+[data-tool="cron-generator"] .cron-expr { width: 100%; font-size: var(--fs-lg); }
+[data-tool="cron-generator"] .cron-desc { margin: 0; font-size: var(--fs-lg); font-weight: var(--fw-medium); min-height: 1.4em; }
+[data-tool="cron-generator"] .cron-desc.muted { color: var(--text-muted); font-weight: var(--fw-regular); }
+[data-tool="cron-generator"] .cron-errors { margin: 0; padding-left: calc(var(--space-5) + var(--space-1)); flex-direction: column; }
+[data-tool="cron-generator"] .cron-errors[hidden] { display: none; }
+[data-tool="cron-generator"] .cron-errors li { margin: 2px 0; }
+[data-tool="cron-generator"] .cron-gen-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); padding-top: var(--space-3); border-top: 1px solid var(--border); }
+[data-tool="cron-generator"] .cron-gen-head h3 { margin: 0 auto 0 0; font-size: var(--fs-md); font-weight: var(--fw-semibold); }
+[data-tool="cron-generator"] .cron-gen { display: flex; flex-direction: column; gap: var(--space-2); }
+[data-tool="cron-generator"] .cron-row { display: grid; grid-template-columns: minmax(0, 8.5em) minmax(0, 7.5em) minmax(0, 1fr); align-items: center; gap: var(--space-2); }
+[data-tool="cron-generator"] .cron-row[hidden] { display: none; }
+[data-tool="cron-generator"] .cron-row.invalid .cron-label > span:first-child { color: var(--danger); }
+[data-tool="cron-generator"] .cron-label { display: flex; flex-direction: column; min-width: 0; }
+[data-tool="cron-generator"] .cron-label > span:first-child { font-weight: var(--fw-semibold); font-size: var(--fs-sm); }
+[data-tool="cron-generator"] .cron-row .select { width: 100%; }
+[data-tool="cron-generator"] .cron-inputs { min-width: 0; }
+[data-tool="cron-generator"] .cron-part { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); min-width: 0; }
+[data-tool="cron-generator"] .cron-part[hidden] { display: none; }
+[data-tool="cron-generator"] .cron-part input.short { width: 5em; }
+[data-tool="cron-generator"] .cron-part input.wide { flex: 1 1 10em; width: 100%; min-width: 0; }
+[data-tool="cron-generator"] #settingsBody > .hint, [data-tool="cron-generator"] #resultBody > .hint { margin: 0; }
+[data-tool="cron-generator"] #resultBody { display: flex; flex-direction: column; gap: var(--space-3); }
+[data-tool="cron-generator"] .cron-runs-wrap { overflow-x: auto; }
+[data-tool="cron-generator"] .cron-runs th { width: auto; }
+[data-tool="cron-generator"] .cron-runs td.mono, [data-tool="cron-generator"] .cron-runs td.nowrap, [data-tool="cron-generator"] .cron-runs td:first-child { white-space: nowrap; }
+[data-tool="cron-generator"] #runsNote { margin: 0; }
+[data-tool="cron-generator"] #runsNote[hidden] { display: none; }
+@media (max-width: 520px) {
+  [data-tool="cron-generator"] .cron-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  [data-tool="cron-generator"] .cron-inputs { grid-column: 1 / -1; }
+  [data-tool="cron-generator"] .cron-off { display: none; }
+  [data-tool="cron-generator"] .cron-runs th, [data-tool="cron-generator"] .cron-runs td { padding: 6px var(--space-1); }
+}
+/* Narrow panels: let head actions wrap instead of being clipped. */
+[data-tool="cron-generator"] .panel-head { flex-wrap: wrap; }
+[data-tool="cron-generator"] .panel-head .actions { flex-wrap: wrap; justify-content: flex-end; min-width: 0; max-width: 100%; }

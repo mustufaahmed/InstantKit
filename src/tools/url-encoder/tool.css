@@ -1,0 +1,12 @@
+/* URL Encoder / Decoder: mode hint in the toolbar; parsed URL view shown in place of the output editor. */
+[data-tool="url-encoder"] .url-mode-hint { display: block; white-space: normal; overflow-wrap: anywhere; line-height: var(--lh-normal); }
+[data-tool="url-encoder"] .toolbar[data-orientation="horizontal"] .url-mode-hint { max-width: 42ch; }
+[data-tool="url-encoder"] .url-parse { flex: 1; min-height: 0; overflow: auto; }
+[data-tool="url-encoder"] .url-parse h3 { margin: var(--space-3) 0 6px; font-size: var(--fs-sm); font-weight: var(--fw-semibold); }
+[data-tool="url-encoder"] .url-parse h3:first-child { margin-top: 0; }
+[data-tool="url-encoder"] .url-parse .kv td.empty { color: var(--text-muted); font-style: italic; }
+[data-tool="url-encoder"] .url-parse .kv.params th { width: auto; white-space: normal; overflow-wrap: anywhere; }
+[data-tool="url-encoder"] .url-parse .kv.params thead th { color: var(--text-muted); }
+[data-tool="url-encoder"] .url-parse .kv.params tbody th { color: var(--text); font-family: var(--font-mono); font-weight: var(--fw-regular); font-size: var(--fs-xs); }
+[data-tool="url-encoder"] .url-parse[hidden],
+[data-tool="url-encoder"] #outputEditor.is-hidden { display: none; }

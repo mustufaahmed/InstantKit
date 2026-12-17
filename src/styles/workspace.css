@@ -1,0 +1,136 @@
+/*
+ * Workspace templates. Each template is a CSS grid whose arrangement is chosen by
+ * data-layout on the workspace root, set by src/templates/workspace.js from the user's
+ * preference and the workspace's own width (container-aware). Switching layout only
+ * changes this attribute: no element is re-created, so editor state is preserved.
+ *
+ *   io        vertical   | input | resizer | toolbar | output |
+ *             horizontal | toolbar (full width)              |
+ *                        | input | resizer | output          |
+ *             stacked    toolbar / input / output (narrow containers)
+ *   compare   toolbar / original | modified / result
+ *   generator settings panel | resizer | result
+ *   calculator form | results
+ *   file      toolbar / files + options | results
+ *   visual    settings | preview(s)
+ */
+.ws {
+  --ws-a: 1fr;
+  --ws-b: 1fr;
+  height: 100%;
+  min-height: 0;
+  display: grid;
+  gap: var(--space-2) 4px;
+  padding: 0 var(--space-3) var(--space-3);
+}
+.ws > * { min-width: 0; min-height: 0; }
+.ws .panel { height: 100%; }
+.ws-area-toolbar { grid-area: tb; }
+.ws-area-a { grid-area: a; }
+.ws-area-b { grid-area: b; }
+.ws-area-rz { grid-area: rz; }
+.ws-area-c { grid-area: c; }
+
+/* ---------- io ---------- */
+.ws-io[data-layout="vertical"] {
+  grid-template-columns: minmax(var(--panel-min), var(--ws-a)) 8px var(--toolbar-w) minmax(var(--panel-min), var(--ws-b));
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-areas: "a rz tb b";
+}
+.ws-io[data-layout="vertical"] > .ws-area-toolbar { overflow-y: auto; overflow-x: hidden; padding: 0 var(--space-1) var(--space-2) var(--space-2); }
+.ws-io[data-layout="horizontal"] {
+  grid-template-columns: minmax(var(--panel-min), var(--ws-a)) 8px minmax(var(--panel-min), var(--ws-b));
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-areas: "tb tb tb" "a rz b";
+}
+.ws-io[data-layout="stacked"], .ws-compare[data-layout="stacked"], .ws-generator[data-layout="stacked"], .ws-calculator[data-layout="stacked"], .ws-file[data-layout="stacked"], .ws-visual[data-layout="stacked"] {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto;
+  grid-auto-rows: auto;
+  grid-template-areas: "tb" "a" "b" "c";
+  height: auto;
+}
+.ws[data-layout="stacked"] > .ws-area-rz { display: none; }
+.ws-io[data-layout="stacked"] > .ws-area-a, .ws-io[data-layout="stacked"] > .ws-area-b,
+.ws-compare[data-layout="stacked"] > .ws-area-a, .ws-compare[data-layout="stacked"] > .ws-area-b { height: clamp(240px, 46vh, 520px); }
+.ws-compare[data-layout="stacked"] > .ws-area-c { height: clamp(320px, 70vh, 900px); }
+
+/* Toolbar framing when it sits above the panels. */
+.ws[data-layout="horizontal"] > .ws-area-toolbar, .ws[data-layout="stacked"] > .ws-area-toolbar,
+.ws-compare > .ws-area-toolbar, .ws-file > .ws-area-toolbar {
+  padding: var(--space-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+/* ---------- compare ---------- */
+.ws-compare {
+  grid-template-columns: minmax(var(--panel-min), var(--ws-a)) 8px minmax(var(--panel-min), var(--ws-b));
+  grid-template-rows: auto minmax(140px, 2fr) minmax(180px, 3fr);
+  grid-template-areas: "tb tb tb" "a rz b" "c c c";
+}
+
+/* ---------- generator ---------- */
+.ws-generator {
+  grid-template-columns: minmax(260px, var(--ws-a)) 8px minmax(var(--panel-min), var(--ws-b));
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-areas: "a rz b";
+  --ws-a: 0.42fr;
+  --ws-b: 0.58fr;
+}
+.ws-generator > .ws-area-a > .panel-body, .ws-calculator .panel-body { display: flex; flex-direction: column; gap: var(--space-4); }
+.ws-generator[data-layout="stacked"] > .ws-area-b { min-height: 320px; }
+
+/* ---------- calculator ---------- */
+.ws-calculator {
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-areas: "a b";
+}
+
+/* ---------- file ---------- */
+.ws-file {
+  grid-template-columns: minmax(260px, var(--ws-a)) 8px minmax(var(--panel-min), var(--ws-b));
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-areas: "tb tb tb" "a rz b";
+  --ws-a: 0.4fr;
+  --ws-b: 0.6fr;
+}
+
+/* ---------- visual ---------- */
+.ws-visual {
+  grid-template-columns: minmax(240px, var(--ws-a)) 8px minmax(var(--panel-min), var(--ws-b));
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-areas: "a rz b";
+  --ws-a: 0.3fr;
+  --ws-b: 0.7fr;
+}
+.preview-stage {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: var(--space-3);
+  height: 100%;
+}
+.preview-frame {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-height: 0;
+}
+.preview-frame figure { flex: 1; min-height: 160px; margin: 0; display: flex; align-items: center; justify-content: center; border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden;
+  background-color: var(--surface-2);
+  background-image: linear-gradient(45deg, var(--surface-hover) 25%, transparent 25%, transparent 75%, var(--surface-hover) 75%), linear-gradient(45deg, var(--surface-hover) 25%, transparent 25%, transparent 75%, var(--surface-hover) 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 8px 8px;
+}
+.preview-frame img, .preview-frame canvas { max-width: 100%; max-height: 100%; object-fit: contain; }
+.preview-frame figcaption { font-size: var(--fs-xs); color: var(--text-muted); }
+
+/* Stacked templates scroll inside the tool body. */
+.tool-body[data-scroll] { overflow-y: auto; }
+
+/* Wrapped toolbars (stacked layout): no group dividers. */
+.ws[data-layout="stacked"] .toolbar-group + .toolbar-group { border-left: 0; padding-left: 0; }
+/* The layout selector is meaningless while the workspace is stacked (narrow screens). */
+.tool-page:has(.ws[data-layout="stacked"]) .layout-menu { display: none; }

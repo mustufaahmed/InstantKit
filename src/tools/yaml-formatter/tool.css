@@ -1,0 +1,26 @@
+/* YAML Formatter & Validator: list of errors and warnings above the output. */
+[data-tool="yaml-formatter"] .yaml-issues {
+  flex: none;
+  max-height: 40%;
+  overflow-y: auto;
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+[data-tool="yaml-formatter"] .yaml-issues .notice { display: block; width: 100%; flex: none; text-align: left; cursor: default; font: inherit; font-size: var(--fs-sm); }
+[data-tool="yaml-formatter"] .yaml-issues button.notice { cursor: pointer; color: var(--text); }
+[data-tool="yaml-formatter"] .yaml-issues button.notice:hover { border-color: var(--border-strong); }
+[data-tool="yaml-formatter"] .yaml-issues button.notice:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 1px; }
+[data-tool="yaml-formatter"] .yaml-issues .where { font-weight: var(--fw-semibold); margin-right: 6px; }
+[data-tool="yaml-formatter"] .yaml-issues pre {
+  margin: 6px 0 0;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  line-height: 1.4;
+  white-space: pre;
+  overflow-x: auto;
+  color: var(--text-muted);
+}
+[data-tool="yaml-formatter"] .yaml-issues[hidden] { display: none; }

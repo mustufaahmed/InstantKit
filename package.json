@@ -1,0 +1,43 @@
+{
+  "name": "dev-tools",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Client-side utility tools platform. Static site: no server-side processing, no external requests.",
+  "scripts": {
+    "routes": "node scripts/routes.mjs",
+    "icons": "node scripts/gen-icons.mjs",
+    "vendor": "node scripts/build-vendor.mjs",
+    "validate": "node scripts/validate-registry.mjs",
+    "new-tool": "node scripts/new-tool.mjs",
+    "build": "node scripts/build.mjs",
+    "lint": "eslint .",
+    "typecheck": "tsc -p jsconfig.json",
+    "test": "node --test \"src/**/*.test.js\"",
+    "test:e2e": "node tests/e2e/run.mjs",
+    "test:visual": "node tests/visual/run.mjs",
+    "test:a11y": "node tests/a11y/run.mjs",
+    "test:perf": "node tests/perf/run.mjs",
+    "test:scale": "node tests/scale/run.mjs",
+    "verify": "npm run validate && npm run lint && npm run typecheck && npm test && npm run build && npm run test:e2e && npm run test:a11y && npm run test:visual && npm run test:scale && npm run test:perf"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "axe-core": "4.14.1",
+    "cronstrue": "3.70.0",
+    "diff": "9.0.0",
+    "esbuild": "0.28.2",
+    "eslint": "10.17.0",
+    "globals": "17.15.0",
+    "js-beautify": "2.0.3",
+    "lighthouse": "13.9.0",
+    "lucide-static": "1.94.0",
+    "pixelmatch": "8.0.0",
+    "playwright-core": "1.66.0",
+    "pngjs": "7.0.0",
+    "sql-formatter": "15.10.1",
+    "terser": "5.51.4",
+    "typescript": "7.0.2",
+    "yaml": "2.9.1"
+  },
+  "type": "module"
+}

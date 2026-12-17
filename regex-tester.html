@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-xa72UGd5uu7vsvdby8+kBaGwFzVV8JZHmzXYHRXRBu0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; worker-src 'self' blob:; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Regex Tester — Developer Tools</title>
+  <meta name="description" content="Test patterns with flags, live match highlighting and capture groups.">
+  <meta name="color-scheme" content="light dark">
+  <script>(function(){var d=document.documentElement,p={};try{p=JSON.parse(localStorage.getItem('devtools:prefs:v1'))||{};if(!p.theme){var l=localStorage.getItem('jf-theme');if(l==='dark'||l==='light')p.theme=l}}catch(e){p={}}var t=p.theme==='light'||p.theme==='dark'?p.theme:(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');d.setAttribute('data-theme',t);d.setAttribute('data-sidebar',p.sidebar&&p.sidebar.collapsed===true?'collapsed':'expanded');var e=p.editor||{};if([12,13,14,16].indexOf(e.fontSize)>=0)d.setAttribute('data-code-size',String(e.fontSize));d.setAttribute('data-wrap',e.wrap===false?'off':'on');d.setAttribute('data-lines',e.lineNumbers===false?'off':'on')})();</script>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="src/styles/app.css">
+  <link rel="modulepreload" href="src/app/main.js">
+</head>
+<body>
+  <div class="app" id="app">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="app-header" id="appHeader"></header>
+    <nav class="sidebar" id="sidebar" aria-label="Tools"></nav>
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+    <main class="app-main" id="main" tabindex="-1">
+      <noscript><p style="padding:24px">These tools run in your browser and need JavaScript enabled.</p></noscript>
+    </main>
+    <footer class="statusbar">
+      <span id="status" class="status" role="status" aria-live="polite">Ready</span>
+      <span class="local-note"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg><span>Processed locally &middot; nothing is uploaded</span></span>
+    </footer>
+  </div>
+  <script type="module" src="src/app/main.js"></script>
+</body>
+</html>

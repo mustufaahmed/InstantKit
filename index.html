@@ -1,88 +1,32 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- Block all network requests from scripts: user data never leaves the browser. -->
-  <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
-  <title>JSON Formatter</title>
-  <script>
-    // Apply the saved (or system) theme before first paint to avoid a flash.
-    (function () {
-      var t = null;
-      try { t = localStorage.getItem('jf-theme'); } catch (e) {}
-      if (t !== 'dark' && t !== 'light') t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-      document.documentElement.setAttribute('data-theme', t);
-    })();
-  </script>
-  <link rel="stylesheet" href="style.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-xa72UGd5uu7vsvdby8+kBaGwFzVV8JZHmzXYHRXRBu0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; worker-src 'self' blob:; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>All tools — Developer Tools</title>
+  <meta name="description" content="Fast, private utilities that run entirely in your browser.">
+  <meta name="color-scheme" content="light dark">
+  <script>(function(){var d=document.documentElement,p={};try{p=JSON.parse(localStorage.getItem('devtools:prefs:v1'))||{};if(!p.theme){var l=localStorage.getItem('jf-theme');if(l==='dark'||l==='light')p.theme=l}}catch(e){p={}}var t=p.theme==='light'||p.theme==='dark'?p.theme:(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');d.setAttribute('data-theme',t);d.setAttribute('data-sidebar',p.sidebar&&p.sidebar.collapsed===true?'collapsed':'expanded');var e=p.editor||{};if([12,13,14,16].indexOf(e.fontSize)>=0)d.setAttribute('data-code-size',String(e.fontSize));d.setAttribute('data-wrap',e.wrap===false?'off':'on');d.setAttribute('data-lines',e.lineNumbers===false?'off':'on')})();</script>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="src/styles/app.css">
+  <link rel="modulepreload" href="src/app/main.js">
 </head>
 <body>
-  <header class="topbar">
-    <h1>JSON Formatter</h1>
-    <button type="button" id="btnTheme" class="small" aria-pressed="false">Dark mode</button>
-  </header>
-
-  <main class="layout">
-    <section class="panel" aria-labelledby="inputTitle">
-      <div class="panel-head">
-        <h2 id="inputTitle">JSON Input</h2>
-        <span class="meta" id="inputMeta"></span>
-      </div>
-      <div id="inputEditor"></div>
-    </section>
-
-    <aside class="controls" aria-label="Actions">
-      <div class="group">
-        <button type="button" id="btnPaste">Paste</button>
-        <button type="button" id="btnUpload">Upload</button>
-        <input type="file" id="fileInput" accept=".json,application/json,text/plain" hidden>
-      </div>
-      <div class="group">
-        <button type="button" id="btnValidate">Validate</button>
-        <button type="button" id="btnBeautify" class="primary">Beautify</button>
-        <button type="button" id="btnMinify">Minify</button>
-      </div>
-      <div class="group">
-        <label for="indent">Indentation</label>
-        <select id="indent">
-          <option value="2">2 spaces</option>
-          <option value="4" selected>4 spaces</option>
-          <option value="8">8 spaces</option>
-        </select>
-      </div>
-      <div class="group">
-        <label for="convertTo">Convert to</label>
-        <select id="convertTo">
-          <option value="csv">CSV</option>
-          <option value="xml">XML</option>
-          <option value="yaml">YAML</option>
-        </select>
-        <button type="button" id="btnConvert">Convert</button>
-      </div>
-      <div class="group">
-        <button type="button" id="btnClear" class="danger">Clear</button>
-      </div>
-    </aside>
-
-    <section class="panel" aria-labelledby="outputTitle">
-      <div class="panel-head">
-        <h2 id="outputTitle">JSON Output</h2>
-        <span class="meta" id="outputMeta"></span>
-        <div class="head-actions">
-          <button type="button" id="btnCopy" class="small">Copy</button>
-          <button type="button" id="btnDownload" class="small">Download</button>
-        </div>
-      </div>
-      <div id="outputEditor"></div>
-    </section>
-  </main>
-
-  <footer class="statusbar">
-    <span id="status" class="status" role="status" aria-live="polite">Ready</span>
-    <span class="local-note">Processed locally &middot; no data leaves this page</span>
-  </footer>
-
-  <script src="app.js"></script>
+  <div class="app" id="app">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="app-header" id="appHeader"></header>
+    <nav class="sidebar" id="sidebar" aria-label="Tools"></nav>
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+    <main class="app-main" id="main" tabindex="-1">
+      <noscript><p style="padding:24px">These tools run in your browser and need JavaScript enabled.</p></noscript>
+    </main>
+    <footer class="statusbar">
+      <span id="status" class="status" role="status" aria-live="polite">Ready</span>
+      <span class="local-note"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg><span>Processed locally &middot; nothing is uploaded</span></span>
+    </footer>
+  </div>
+  <script type="module" src="src/app/main.js"></script>
 </body>
 </html>

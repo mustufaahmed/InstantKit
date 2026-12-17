@@ -1,0 +1,13 @@
+/* UUID Generator: layout additions (design tokens only). */
+[data-tool="uuid-generator"] #outputBody > .editor { flex: 1; min-height: 0; }
+[data-tool="uuid-generator"] .ws[data-layout="stacked"] #outputBody > .editor { min-height: 280px; }
+[data-tool="uuid-generator"] .uuid-checks,
+[data-tool="uuid-generator"] .uuid-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); }
+[data-tool="uuid-generator"] .uuid-actions { gap: var(--space-2); }
+[data-tool="uuid-generator"] input.count { width: 9em; max-width: 100%; }
+[data-tool="uuid-generator"] .uuid-inspect { display: flex; flex-direction: column; gap: var(--space-3); padding-top: var(--space-4); border-top: 1px solid var(--border); }
+[data-tool="uuid-generator"] .uuid-inspect h3 { margin: 0; font-size: var(--fs-md); font-weight: var(--fw-semibold); }
+[data-tool="uuid-generator"] .uuid-inspect .hint, [data-tool="uuid-generator"] #settingsBody > .hint { margin: 0; }
+/* Narrow panels: let head actions wrap instead of being clipped. */
+[data-tool="uuid-generator"] .panel-head { flex-wrap: wrap; }
+[data-tool="uuid-generator"] .panel-head .actions { flex-wrap: wrap; justify-content: flex-end; min-width: 0; max-width: 100%; }

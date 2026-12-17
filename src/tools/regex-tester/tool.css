@@ -1,0 +1,47 @@
+/* Regex Tester: pattern bar above the test string, flags in the toolbar, match table and replace. */
+[data-tool="regex-tester"] .rx-pattern-block { flex: none; padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--border); }
+[data-tool="regex-tester"] .rx-pattern-label { display: flex; align-items: baseline; gap: var(--space-2); min-width: 0; margin-bottom: var(--space-1); }
+[data-tool="regex-tester"] .rx-pattern-label label { font-size: var(--fs-xs); font-weight: var(--fw-medium); color: var(--text-muted); white-space: nowrap; }
+[data-tool="regex-tester"] .rx-literal { color: var(--text-muted); font-family: var(--font-mono); font-size: var(--fs-xs); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+[data-tool="regex-tester"] .rx-pattern { display: flex; align-items: center; gap: var(--space-1); min-width: 0; }
+[data-tool="regex-tester"] .rx-pattern .input { flex: 1; min-width: 0; font-size: var(--fs-md); }
+[data-tool="regex-tester"] .rx-slash, [data-tool="regex-tester"] .rx-flagtext { font-family: var(--font-mono); font-size: var(--fs-lg); color: var(--text-muted); }
+[data-tool="regex-tester"] .rx-flagtext { min-width: 2ch; color: var(--c-bool); }
+[data-tool="regex-tester"] #patternError { margin: var(--space-2) 0 0; }
+[data-tool="regex-tester"] #patternError:empty { display: none; }
+[data-tool="regex-tester"] #patternError.error { color: var(--danger); }
+[data-tool="regex-tester"] #patternError.warn { color: var(--warn); }
+
+/* Flags in the toolbar. */
+[data-tool="regex-tester"] .rx-flag code { font-family: var(--font-mono); font-weight: var(--fw-semibold); }
+
+/* Output: match table (scrolls) above the replace section. */
+[data-tool="regex-tester"] .rx-out { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+[data-tool="regex-tester"] .rx-results { flex: 1 1 auto; min-height: 120px; overflow: auto; }
+[data-tool="regex-tester"] .rx-results > .hint { padding: var(--space-3); margin: 0; }
+[data-tool="regex-tester"] .rx-table thead th { position: sticky; top: 0; background: var(--surface-2); color: var(--text-muted); z-index: 1; width: auto; }
+[data-tool="regex-tester"] .rx-table td { font-family: var(--font-mono); font-size: var(--fs-xs); }
+[data-tool="regex-tester"] .rx-table td:first-child, [data-tool="regex-tester"] .rx-table td:nth-child(2) { white-space: nowrap; color: var(--text-muted); }
+[data-tool="regex-tester"] .rx-table .m { background: var(--mark); color: var(--text); border-radius: 2px; white-space: pre-wrap; }
+[data-tool="regex-tester"] .rx-table tr:nth-child(even) .m { background: var(--mark-alt); }
+[data-tool="regex-tester"] .rx-table .g { display: block; white-space: pre-wrap; }
+[data-tool="regex-tester"] .rx-table .gn { color: var(--c-key); margin-right: 6px; }
+[data-tool="regex-tester"] .rx-table .undef, [data-tool="regex-tester"] .rx-table .empty { color: var(--text-muted); font-style: italic; }
+[data-tool="regex-tester"] .rx-table .pos { color: var(--text-muted); margin-left: 6px; }
+
+[data-tool="regex-tester"] .rx-replace { flex: none; display: flex; flex-direction: column; border-top: 1px solid var(--border); }
+[data-tool="regex-tester"] .rx-sub-head {
+  display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-2);
+  min-height: 36px; padding: var(--space-1) var(--space-2) var(--space-1) var(--space-3);
+  background: var(--surface-2); border-bottom: 1px solid var(--border);
+}
+[data-tool="regex-tester"] .rx-sub-head h3 { font-size: var(--fs-sm); font-weight: var(--fw-semibold); }
+[data-tool="regex-tester"] .rx-sub-head .meta { color: var(--text-muted); font-size: var(--fs-xs); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+[data-tool="regex-tester"] .rx-sub-head .actions { margin-left: auto; display: flex; gap: var(--space-1); }
+[data-tool="regex-tester"] .rx-replace-row { padding: var(--space-2) var(--space-3); }
+[data-tool="regex-tester"] .rx-replace-row .input { width: 100%; }
+[data-tool="regex-tester"] .rx-replace > .editor { height: 180px; flex: none; border-top: 1px solid var(--border); }
+
+/* Stacked (phones): the output grows with its content; the match table scrolls on its own. */
+[data-tool="regex-tester"] .ws-io[data-layout="stacked"] > .ws-area-b { height: auto; }
+[data-tool="regex-tester"] .ws-io[data-layout="stacked"] .rx-results { max-height: 360px; }

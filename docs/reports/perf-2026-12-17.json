@@ -1,0 +1,393 @@
+{
+  "date": "2026-12-17T21:51:28.951Z",
+  "environment": {
+    "browser": "Microsoft Edge (Chromium) 159.0.4402.55, headless",
+    "os": "Windows_NT 10.0.26300 x64",
+    "cpu": "12th Gen Intel(R) Core(TM) i7-1265U x12",
+    "memoryGB": 32,
+    "node": "v24.22.2",
+    "server": "local static server mirroring dist/.htaccess (brotli, immutable assets), no network latency"
+  },
+  "targets": {
+    "initialJsGzipKB": 100,
+    "cachedNavMs": 50,
+    "searchMs": 20,
+    "cls": 0.05
+  },
+  "sizes": {
+    "initialJs": {
+      "files": [
+        "assets/app-XXX73RLF.js",
+        "assets/chunk-MGVH6QEG.js",
+        "assets/chunk-MBUHMB6X.js",
+        "assets/chunk-MZTO43CQ.js",
+        "assets/chunk-HCEVKCBU.js",
+        "assets/chunk-WOT6VMZA.js"
+      ],
+      "raw": 51424,
+      "gzip": 17933,
+      "brotli": 15712
+    },
+    "initialCss": {
+      "raw": 38671,
+      "gzip": 7645,
+      "brotli": 6839
+    },
+    "totalJs": {
+      "files": 59,
+      "raw": 2524309,
+      "gzip": 726792,
+      "brotli": 623192
+    },
+    "perTool": [
+      {
+        "id": "json-formatter",
+        "files": 6,
+        "raw": 23771,
+        "gzip": 10430,
+        "brotli": 9205
+      },
+      {
+        "id": "sql-formatter",
+        "files": 7,
+        "raw": 20178,
+        "gzip": 9470,
+        "brotli": 8346
+      },
+      {
+        "id": "html-formatter",
+        "files": 7,
+        "raw": 19770,
+        "gzip": 9247,
+        "brotli": 8119
+      },
+      {
+        "id": "css-formatter",
+        "files": 7,
+        "raw": 19457,
+        "gzip": 9175,
+        "brotli": 8069
+      },
+      {
+        "id": "js-formatter",
+        "files": 7,
+        "raw": 20188,
+        "gzip": 9340,
+        "brotli": 8224
+      },
+      {
+        "id": "yaml-formatter",
+        "files": 7,
+        "raw": 20066,
+        "gzip": 9324,
+        "brotli": 8191
+      },
+      {
+        "id": "regex-tester",
+        "files": 6,
+        "raw": 26894,
+        "gzip": 11998,
+        "brotli": 10618
+      },
+      {
+        "id": "diff-checker",
+        "files": 5,
+        "raw": 30473,
+        "gzip": 12950,
+        "brotli": 11511
+      },
+      {
+        "id": "base64",
+        "files": 5,
+        "raw": 17743,
+        "gzip": 8089,
+        "brotli": 7096
+      },
+      {
+        "id": "url-encoder",
+        "files": 5,
+        "raw": 21730,
+        "gzip": 9875,
+        "brotli": 8686
+      },
+      {
+        "id": "jwt-decoder",
+        "files": 6,
+        "raw": 25821,
+        "gzip": 11649,
+        "brotli": 10307
+      },
+      {
+        "id": "timestamp-converter",
+        "files": 2,
+        "raw": 23917,
+        "gzip": 9667,
+        "brotli": 8687
+      },
+      {
+        "id": "uuid-generator",
+        "files": 6,
+        "raw": 23616,
+        "gzip": 10614,
+        "brotli": 9345
+      },
+      {
+        "id": "hash-generator",
+        "files": 5,
+        "raw": 26241,
+        "gzip": 11525,
+        "brotli": 10051
+      },
+      {
+        "id": "cron-generator",
+        "files": 3,
+        "raw": 25863,
+        "gzip": 10777,
+        "brotli": 9640
+      }
+    ]
+  },
+  "coldLoads": [
+    {
+      "page": "home",
+      "profile": "desktop",
+      "fcp": 216,
+      "lcp": 364,
+      "cls": 0,
+      "dcl": 249.8,
+      "load": 309.7,
+      "toolReady": 0,
+      "longTasks": 1,
+      "longTaskMs": 117,
+      "transferKB": 26.8,
+      "clsMax": 0
+    },
+    {
+      "page": "json-formatter.html",
+      "profile": "desktop",
+      "fcp": 188,
+      "lcp": 356,
+      "cls": 0,
+      "dcl": 219,
+      "load": 238.9,
+      "toolReady": 302.2,
+      "longTasks": 2,
+      "longTaskMs": 134,
+      "transferKB": 37.7,
+      "clsMax": 0
+    },
+    {
+      "page": "sql-formatter.html",
+      "profile": "desktop",
+      "fcp": 136,
+      "lcp": 220,
+      "cls": 0,
+      "dcl": 140.7,
+      "load": 149.2,
+      "toolReady": 177.5,
+      "longTasks": 0,
+      "longTaskMs": 0,
+      "transferKB": 36.9,
+      "clsMax": 0
+    },
+    {
+      "page": "diff-checker.html",
+      "profile": "desktop",
+      "fcp": 116,
+      "lcp": 216,
+      "cls": 0,
+      "dcl": 124,
+      "load": 132.5,
+      "toolReady": 173,
+      "longTasks": 0,
+      "longTaskMs": 0,
+      "transferKB": 48.1,
+      "clsMax": 0
+    },
+    {
+      "page": "hash-generator.html",
+      "profile": "desktop",
+      "fcp": 208,
+      "lcp": 324,
+      "cls": 0,
+      "dcl": 222.4,
+      "load": 231.4,
+      "toolReady": 286,
+      "longTasks": 0,
+      "longTaskMs": 0,
+      "transferKB": 39.3,
+      "clsMax": 0
+    },
+    {
+      "page": "timestamp-converter.html",
+      "profile": "desktop",
+      "fcp": 140,
+      "lcp": 204,
+      "cls": 0,
+      "dcl": 100.2,
+      "load": 105,
+      "toolReady": 163.5,
+      "longTasks": 0,
+      "longTaskMs": 0,
+      "transferKB": 36.6,
+      "clsMax": 0
+    },
+    {
+      "page": "home",
+      "profile": "mobile",
+      "fcp": 380,
+      "lcp": 880,
+      "cls": 0,
+      "dcl": 580.7,
+      "load": 795.3,
+      "toolReady": 0,
+      "longTasks": 1,
+      "longTaskMs": 424,
+      "transferKB": 26.8,
+      "clsMax": 0
+    },
+    {
+      "page": "json-formatter.html",
+      "profile": "mobile",
+      "fcp": 368,
+      "lcp": 1536,
+      "cls": 0,
+      "dcl": 696.2,
+      "load": 879.7,
+      "toolReady": 1362.5,
+      "longTasks": 2,
+      "longTaskMs": 850,
+      "transferKB": 37.7,
+      "clsMax": 0
+    },
+    {
+      "page": "sql-formatter.html",
+      "profile": "mobile",
+      "fcp": 380,
+      "lcp": 1248,
+      "cls": 0,
+      "dcl": 563.3,
+      "load": 723.3,
+      "toolReady": 1118.3,
+      "longTasks": 3,
+      "longTaskMs": 640,
+      "transferKB": 36.9,
+      "clsMax": 0
+    },
+    {
+      "page": "diff-checker.html",
+      "profile": "mobile",
+      "fcp": 200,
+      "lcp": 1248,
+      "cls": 0,
+      "dcl": 369.5,
+      "load": 589.5,
+      "toolReady": 1041.3,
+      "longTasks": 2,
+      "longTaskMs": 771,
+      "transferKB": 48.1,
+      "clsMax": 0
+    },
+    {
+      "page": "hash-generator.html",
+      "profile": "mobile",
+      "fcp": 304,
+      "lcp": 1136,
+      "cls": 0,
+      "dcl": 409.4,
+      "load": 477.1,
+      "toolReady": 1015.7,
+      "longTasks": 3,
+      "longTaskMs": 593,
+      "transferKB": 39.3,
+      "clsMax": 0
+    },
+    {
+      "page": "timestamp-converter.html",
+      "profile": "mobile",
+      "fcp": 324,
+      "lcp": 1788,
+      "cls": 0,
+      "dcl": 564.4,
+      "load": 722.7,
+      "toolReady": 1552.1,
+      "longTasks": 6,
+      "longTaskMs": 1326,
+      "transferKB": 36.6,
+      "clsMax": 0
+    }
+  ],
+  "interactions": {
+    "firstVisitMs": {
+      "json-formatter": 39.1,
+      "sql-formatter": 43.9,
+      "base64": 37.1,
+      "hash-generator": 41.6,
+      "timestamp-converter": 48.7,
+      "diff-checker": 40.5
+    },
+    "cachedToolNavMs": {
+      "median": 27.8,
+      "p95": 31.2,
+      "n": 30
+    },
+    "toolToToolMs": {
+      "median": 30.9,
+      "p95": 31.7,
+      "n": 10
+    },
+    "homeNavMs": {
+      "median": 17,
+      "p95": 23.4,
+      "n": 36
+    },
+    "layoutSwitchMs": {
+      "median": 9.5,
+      "p95": 18,
+      "n": 10
+    },
+    "searchKeystrokeToPaintMs": {
+      "median": 11.2,
+      "p95": 18.5,
+      "n": 10
+    },
+    "searchAndRenderMs": {
+      "median": 0.8,
+      "p95": 1.8,
+      "n": 10
+    }
+  },
+  "lighthouse": null,
+  "checks": [
+    {
+      "name": "initial JS (gzip) KB",
+      "value": 17.5,
+      "target": 100,
+      "ok": true
+    },
+    {
+      "name": "cached tool navigation median ms",
+      "value": 27.8,
+      "target": 50,
+      "ok": true
+    },
+    {
+      "name": "tool-to-tool navigation median ms",
+      "value": 30.9,
+      "target": 50,
+      "ok": true
+    },
+    {
+      "name": "search + render median ms",
+      "value": 0.8,
+      "target": 20,
+      "ok": true
+    },
+    {
+      "name": "max CLS (all cold loads)",
+      "value": 0,
+      "target": 0.05,
+      "ok": true
+    }
+  ]
+}

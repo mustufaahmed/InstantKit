@@ -1,0 +1,75 @@
+/* Code Difference Checker: diff table and result layout (design tokens only). */
+[data-tool="diff-checker"] #resultPanel .panel-head { flex-wrap: wrap; }
+[data-tool="diff-checker"] .diff-summary { display: flex; flex-wrap: wrap; gap: var(--space-1); }
+[data-tool="diff-checker"] .diff-summary .badge:not(.ok):not(.warn):not(.error) { color: var(--text-muted); }
+[data-tool="diff-checker"] .diff-body { display: flex; flex-direction: column; gap: var(--space-2); }
+[data-tool="diff-checker"] .diff-notices { display: flex; flex-direction: column; gap: var(--space-1); }
+[data-tool="diff-checker"] .diff-notices:empty { display: none; }
+[data-tool="diff-checker"] .diff-notices .notice, [data-tool="diff-checker"] .diff-same, [data-tool="diff-checker"] .diff-out > .hint { margin: 0; }
+[data-tool="diff-checker"] .diff-out { min-width: 0; }
+
+[data-tool="diff-checker"] .diff-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font: var(--code-size)/var(--code-line) var(--font-mono);
+  tab-size: 4;
+}
+[data-tool="diff-checker"] .diff-table col.c-ln { width: 4.5em; }
+[data-tool="diff-checker"] .diff-table col.c-sign { width: 1.6em; }
+[data-tool="diff-checker"] .diff-table thead th {
+  text-align: left;
+  font: var(--fw-semibold) var(--fs-xs)/var(--lh-normal) var(--font-sans);
+  color: var(--text-muted);
+  padding: var(--space-1) var(--space-2);
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+[data-tool="diff-checker"] .diff-table td { padding: 0 var(--space-2); vertical-align: top; }
+[data-tool="diff-checker"] .diff-table td.ln {
+  text-align: right;
+  color: var(--gutter-text);
+  background: var(--gutter-bg);
+  user-select: none;
+  white-space: nowrap;
+  overflow: hidden;
+  font-size: var(--fs-xs);
+}
+[data-tool="diff-checker"] .diff-table td.sign { user-select: none; color: var(--text-muted); padding: 0 var(--space-1); text-align: center; }
+[data-tool="diff-checker"] .diff-table td.code { white-space: pre-wrap; word-break: break-all; overflow-wrap: anywhere; min-width: 0; }
+[data-tool="diff-checker"] .diff-table.split td.code:nth-child(2) { border-right: 1px solid var(--border); }
+[data-tool="diff-checker"] .diff-table td.del { background: var(--del-bg); }
+[data-tool="diff-checker"] .diff-table td.add { background: var(--add-bg); }
+[data-tool="diff-checker"] .diff-table td.mod, [data-tool="diff-checker"] .diff-table td.mod-del, [data-tool="diff-checker"] .diff-table td.mod-add { background: var(--mod-bg); }
+[data-tool="diff-checker"] .diff-table td.none { background: repeating-linear-gradient(135deg, transparent 0 6px, var(--border) 6px 7px); opacity: 0.5; }
+[data-tool="diff-checker"] .diff-table tr.d-del td.sign, [data-tool="diff-checker"] .diff-table tr.d-mod-del td.sign { color: var(--danger); }
+[data-tool="diff-checker"] .diff-table tr.d-add td.sign, [data-tool="diff-checker"] .diff-table tr.d-mod-add td.sign { color: var(--ok); }
+[data-tool="diff-checker"] .diff-table mark { color: inherit; border-radius: 2px; }
+[data-tool="diff-checker"] .diff-table mark.x-del { background: var(--del-strong); }
+[data-tool="diff-checker"] .diff-table mark.x-add { background: var(--add-strong); }
+[data-tool="diff-checker"] .diff-table tr.d-fold td { padding: 0; background: var(--gutter-bg); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+[data-tool="diff-checker"] .fold-btn {
+  width: 100%;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--accent-text);
+  text-align: left;
+  font: inherit;
+  font-size: var(--fs-xs);
+  padding: 3px var(--space-3);
+  cursor: pointer;
+}
+[data-tool="diff-checker"] .fold-btn:hover { background: var(--surface-hover); }
+[data-tool="diff-checker"] .fold-btn:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
+[data-tool="diff-checker"] .diff-more { margin: var(--space-2) 0 0; }
+@media (max-width: 520px) {
+  [data-tool="diff-checker"] .diff-table { font-size: var(--fs-xs); }
+  [data-tool="diff-checker"] .diff-table col.c-ln { width: 2.8em; }
+  [data-tool="diff-checker"] .diff-table td { padding: 0 var(--space-1); }
+}
+/* Narrow panels: let head actions wrap instead of being clipped. */
+[data-tool="diff-checker"] .panel-head { flex-wrap: wrap; }
+[data-tool="diff-checker"] .panel-head .actions { flex-wrap: wrap; justify-content: flex-end; min-width: 0; max-width: 100%; }

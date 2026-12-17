@@ -1,0 +1,17 @@
+{
+  "compilerOptions": {
+    "allowJs": true,
+    "checkJs": true,
+    "noEmit": true,
+    "target": "es2022",
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "lib": ["es2023", "dom", "dom.iterable", "webworker.importscripts"],
+    "strict": true,
+    "noImplicitAny": false,
+    "skipLibCheck": true,
+    "types": []
+  },
+  "include": ["src/app/**/*.js", "src/ui/**/*.js", "src/templates/**/*.js", "src/registry/**/*.js", "src/config/**/*.js", "src/tools/*/tool.js"],
+  "exclude": ["node_modules", "dist", "vendor", "**/*.test.js"]
+}

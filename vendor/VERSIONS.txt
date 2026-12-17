@@ -1,0 +1,6 @@
+sql-formatter@15.10.1
+js-beautify@2.0.3
+yaml@2.9.1
+terser@5.51.4
+cronstrue@3.70.0
+diff@9.0.0

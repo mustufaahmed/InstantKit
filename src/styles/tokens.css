@@ -1,0 +1,171 @@
+/*
+ * Design tokens: the only place colours, type, spacing, sizes, radii, shadows and layers
+ * are defined. Components and tools use these variables; they never hard-code values.
+ *
+ * Breakpoints (CSS variables cannot be used in media queries, so they are fixed here and
+ * mirrored in src/config/breakpoints.js):
+ *   --bp-sm 480px · --bp-md 768px · --bp-lg 1024px · --bp-xl 1280px
+ * Workspaces additionally use container queries, so they react to their own width
+ * (sidebar open/closed, focus mode) rather than to the window.
+ */
+:root {
+  /* Typography */
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Arabic", "Segoe UI Arabic", sans-serif;
+  --font-mono: ui-monospace, Consolas, "SFMono-Regular", Menlo, "Liberation Mono", monospace;
+  --fs-xs: 12px;
+  --fs-sm: 13px;
+  --fs-md: 14px;
+  --fs-lg: 16px;
+  --fs-xl: 20px;
+  --fs-2xl: 26px;
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --lh-tight: 1.25;
+  --lh-normal: 1.45;
+
+  /* Code editor (font size and line height follow the editor preference) */
+  --code-size: 13px;
+  --code-line: 20px;
+
+  /* Spacing scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+
+  /* Radii */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-full: 999px;
+
+  /* Component sizes */
+  --control-h-sm: 28px;
+  --control-h: 32px;
+  --control-h-lg: 40px;
+  --icon-size: 16px;
+  --header-h: 52px;
+  --sidebar-w: 248px;
+  --sidebar-rail-w: 52px;
+  --statusbar-h: 28px;
+  --toolbar-w: 168px;
+  --panel-min: 240px;
+  --card-h: 92px;
+
+  /* Layers */
+  --z-sticky: 10;
+  --z-sidebar: 30;
+  --z-overlay: 40;
+  --z-drawer: 50;
+  --z-popover: 60;
+  --z-dialog: 70;
+  --z-toast: 80;
+
+  /* Motion (kept minimal; disabled for prefers-reduced-motion) */
+  --duration-fast: 120ms;
+
+  /* Colours: light */
+  --bg: #f4f6f9;
+  --surface: #ffffff;
+  --surface-2: #f7f8fa;
+  --surface-hover: #eef1f5;
+  --surface-active: #e5eaf1;
+  --border: #dde2ea;
+  --border-strong: #b8c1cc;
+  --text: #1f2933;
+  --text-muted: #5b6675;
+  --text-subtle: #616d7a;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-contrast: #ffffff;
+  --accent-soft: #e8f0fe;
+  --accent-text: #1d4ed8;
+  --danger: #c62828;
+  --danger-soft: #fdecec;
+  --warn: #8a5a00;
+  --warn-soft: #fff6dc;
+  --ok: #1b7a3a;
+  --ok-soft: #e7f6ec;
+  --focus-ring: #2563eb;
+  --overlay: rgba(15, 20, 25, 0.45);
+  --selection: rgba(37, 99, 235, 0.25);
+  --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.06);
+  --shadow-md: 0 4px 12px rgba(16, 24, 40, 0.10);
+  --shadow-lg: 0 12px 32px rgba(16, 24, 40, 0.18);
+
+  /* Code and data colours */
+  --gutter-bg: #f7f8fa;
+  --gutter-text: #66727f;
+  --placeholder: #66727f;
+  --c-key: #a626a4;
+  --c-str: #2a7d3f;
+  --c-num: #b35c00;
+  --c-bool: #0b6bcb;
+  --c-punct: #6b7785;
+  --add-bg: #e6f6ea;
+  --add-strong: #b6e7c2;
+  --del-bg: #fdeaea;
+  --del-strong: #f5b9b9;
+  --mod-bg: #fff6dd;
+  --mark: #ffe08a;
+  --mark-alt: #ffc6a8;
+
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --bg: #0f1419;
+  --surface: #171d25;
+  --surface-2: #1c232d;
+  --surface-hover: #232b36;
+  --surface-active: #2a3441;
+  --border: #2b3440;
+  --border-strong: #46525f;
+  --text: #dbe2ea;
+  --text-muted: #9aa5b1;
+  --text-subtle: #8b97a4;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-contrast: #ffffff;
+  --accent-soft: #1a2a45;
+  --accent-text: #8ab4ff;
+  --danger: #f27474;
+  --danger-soft: #331b1d;
+  --warn: #e3b341;
+  --warn-soft: #2d2615;
+  --ok: #5ccb85;
+  --ok-soft: #15291d;
+  --focus-ring: #6ea0ff;
+  --overlay: rgba(0, 0, 0, 0.6);
+  --selection: rgba(59, 130, 246, 0.35);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.55);
+
+  --gutter-bg: #141a21;
+  --gutter-text: #8b97a4;
+  --placeholder: #8b97a4;
+  --c-key: #d68fe0;
+  --c-str: #8fd18a;
+  --c-num: #f0a35e;
+  --c-bool: #6cb6ff;
+  --c-punct: #8b96a3;
+  --add-bg: #15301f;
+  --add-strong: #1f5a33;
+  --del-bg: #351a1d;
+  --del-strong: #6e2a30;
+  --mod-bg: #2e2914;
+  --mark: #6b5513;
+  --mark-alt: #7a3d22;
+
+  color-scheme: dark;
+}
+
+/* Editor font-size preference (set on <html> before first paint). */
+:root[data-code-size="12"] { --code-size: 12px; --code-line: 18px; }
+:root[data-code-size="14"] { --code-size: 14px; --code-line: 21px; }
+:root[data-code-size="16"] { --code-size: 16px; --code-line: 24px; }
